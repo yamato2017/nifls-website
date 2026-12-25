@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 type NewsItem = {
   date: string;
-  category: "重要通知" | "入学指南" | "学校活动";
+  category: "重要" | "入学案内" | "学校行事";
   title: string;
   href?: string;
   action?: "pdf" | "photos";
@@ -15,39 +15,39 @@ type NewsItem = {
 const newsItems: NewsItem[] = [
   {
     date: "2026.08.01",
-    category: "重要通知",
-    title: "长期假期通知",
+    category: "重要",
+    title: "長期休暇期間のお知らせ",
     href: "/chokikikan.pdf",
     action: "pdf",
   },
   {
     date: "2026.11.20",
-    category: "入学指南",
-    title: "现正接受有关2028年4月入学申请的事前咨询",
+    category: "入学案内",
+    title: "2028年4月生の入学申請に関する事前相談を受け付けています",
   },
   {
     date: "2026.11.20",
-    category: "入学指南",
-    title: "2027年4月生的在留资格认定证明书交付申请已顺利完成",
+    category: "入学案内",
+    title: "2027年4月生の在留資格認定証明書交付申請が無事完了しました",
   },
   {
     date: "2026.10.13",
-    category: "学校活动",
-    title: "举办了体育大会",
+    category: "学校行事",
+    title: "スポーツ大会を実施しました",
     href: "https://www.facebook.com/media/set/?set=a.1702560451447283&type=3",
     action: "photos",
   },
   {
     date: "2026.07.16",
-    category: "学校活动",
-    title: "举办了烧烤活动",
+    category: "学校行事",
+    title: "BBQを実施しました",
     href: "https://www.facebook.com/media/set/?set=a.1622945279408801&type=3",
     action: "photos",
   },
   {
     date: "2026.05.20",
-    category: "学校活动",
-    title: "举行了2026年4月生入学典礼",
+    category: "学校行事",
+    title: "2026年4月生の入学式を挙行しました",
     href: "https://www.facebook.com/media/set/?set=a.1573882340981762&type=3",
     action: "photos",
   },
@@ -78,7 +78,6 @@ function NewYearDecoration() {
       className="h-[78px] w-[110px] sm:h-[92px] sm:w-[140px]"
       aria-hidden="true"
     >
-      {/* ANIMATION STYLES */}
       <style>{`
         @keyframes niflsFanSway {
           0%, 100% {
@@ -147,7 +146,7 @@ function NewYearDecoration() {
         }
       `}</style>
 
-      {/* JAPANESE RED SUN */}
+      {/* Japanese red sun */}
       <circle
         cx="104"
         cy="32"
@@ -157,7 +156,7 @@ function NewYearDecoration() {
         className="nifls-newyear-sun"
       />
 
-      {/* DECORATIVE GOLDEN CLOUDS */}
+      {/* Decorative golden clouds */}
       <path
         d="M9 22H43M19 27H53M117 68H151M128 74H156"
         stroke="#C7A15A"
@@ -166,7 +165,7 @@ function NewYearDecoration() {
         opacity="0.65"
       />
 
-      {/* ANIMATED TRADITIONAL JAPANESE FAN */}
+      {/* Traditional Japanese fan */}
       <g className="nifls-newyear-fan">
         <path
           d="M17 57 Q68 -1 119 57 L68 103 Z"
@@ -207,49 +206,19 @@ function NewYearDecoration() {
         />
       </g>
 
-      {/* ANIMATED PLUM BLOSSOM */}
+      {/* Plum blossom */}
       <g transform="translate(136 16)">
         <g className="nifls-newyear-flower">
-          <circle
-            cx="0"
-            cy="-5"
-            r="4.5"
-            fill="#D89A9A"
-          />
-          <circle
-            cx="5"
-            cy="-1"
-            r="4.5"
-            fill="#D89A9A"
-          />
-          <circle
-            cx="3"
-            cy="5"
-            r="4.5"
-            fill="#D89A9A"
-          />
-          <circle
-            cx="-3"
-            cy="5"
-            r="4.5"
-            fill="#D89A9A"
-          />
-          <circle
-            cx="-5"
-            cy="-1"
-            r="4.5"
-            fill="#D89A9A"
-          />
-          <circle
-            cx="0"
-            cy="0"
-            r="2.5"
-            fill="#B58A39"
-          />
+          <circle cx="0" cy="-5" r="4.5" fill="#D89A9A" />
+          <circle cx="5" cy="-1" r="4.5" fill="#D89A9A" />
+          <circle cx="3" cy="5" r="4.5" fill="#D89A9A" />
+          <circle cx="-3" cy="5" r="4.5" fill="#D89A9A" />
+          <circle cx="-5" cy="-1" r="4.5" fill="#D89A9A" />
+          <circle cx="0" cy="0" r="2.5" fill="#B58A39" />
         </g>
       </g>
 
-      {/* GOLDEN SPARKLES */}
+      {/* Golden sparkles */}
       <circle
         cx="18"
         cy="84"
@@ -308,7 +277,7 @@ function NewYearNotice({ festive }: { festive: boolean }) {
 
             <span className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#F4E3B4] px-2.5 py-1 text-[10px] font-black text-[#94651A]">
               <span className="h-[5px] w-[5px] rounded-full bg-[#C49A42]" />
-              重要通知
+              重要
             </span>
 
             {festive && (
@@ -322,7 +291,7 @@ function NewYearNotice({ festive }: { festive: boolean }) {
                 festive ? "text-[#A12828]" : "text-[#07366F]"
               }`}
             >
-              年末及新年放假通知
+              年末年始休業のお知らせ
             </h3>
           </div>
 
@@ -331,19 +300,19 @@ function NewYearNotice({ festive }: { festive: boolean }) {
               festive ? "text-[#A12828]" : "text-[#113A68]"
             }`}
           >
-            2026年12月29日（星期二）
+            2026年12月29日（火）
             <span className="mx-1.5 text-[#B58A39]">～</span>
-            2027年1月3日（星期日）
+            2027年1月3日（日）
           </p>
 
           {festive && (
             <div className="mt-1 text-[10px] font-medium leading-[1.8] text-[#786348] sm:text-[11px]">
               <p>
-                衷心感谢大家在过去一年里对本校的支持与关照。新的一年里，敬请继续给予支持。
+                本年も大変お世話になりました。来年もよろしくお願い申し上げます。
               </p>
 
               <p>
-                祝大家新年快乐，万事如意！
+                皆様、どうぞ良いお年をお迎えください。
               </p>
             </div>
           )}
@@ -382,7 +351,7 @@ export default function News() {
     >
       <div className="mx-auto max-w-[1500px]">
 
-        {/* SECTION HEADING */}
+        {/* Section heading */}
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
@@ -394,7 +363,7 @@ export default function News() {
             </div>
 
             <h2 className="mt-1.5 text-[25px] font-black tracking-[0.04em] text-[#07366F] sm:text-[29px]">
-              最新通知
+              お知らせ
             </h2>
           </div>
 
@@ -405,21 +374,21 @@ export default function News() {
           </div>
         </div>
 
-        {/* NEWS PANEL */}
+        {/* News panel */}
         <div className="overflow-hidden rounded-[15px] border border-[#D5E2EF] bg-white shadow-[0_7px_22px_rgba(7,54,111,.06)]">
 
-          {/* TOP ACCENT */}
+          {/* Top accent */}
           <div className="flex h-[4px] w-full">
             <span className="w-[78%] bg-[#07366F]" />
             <span className="w-[16%] bg-[#18BBD6]" />
             <span className="flex-1 bg-[#EFB62E]" />
           </div>
 
-          {/* ALL NEWS INSIDE ONE SCROLLABLE AREA */}
+          {/* Scrollable news area */}
           <div
             tabIndex={0}
             role="region"
-            aria-label="通知列表"
+            aria-label="お知らせ一覧"
             className={`
               ${
                 festive
@@ -442,11 +411,8 @@ export default function News() {
               [&::-webkit-scrollbar-thumb:hover]:bg-[#07366F]
             `}
           >
-
-            {/* NEW YEAR NOTICE — NOW SCROLLABLE */}
             <NewYearNotice festive={festive} />
 
-            {/* OTHER NEWS */}
             {newsItems.map((item, index) => {
               const rowClass = [
                 "group relative flex flex-col justify-center gap-1.5 px-4 py-2.5",
@@ -456,7 +422,7 @@ export default function News() {
                 "lg:grid lg:h-[62px] lg:min-h-[62px]",
                 "lg:grid-cols-[112px_105px_minmax(0,1fr)_105px]",
                 "lg:items-center lg:gap-4 lg:py-2",
-                item.category === "重要通知"
+                item.category === "重要"
                   ? "bg-[#F0F5FC] hover:bg-[#E9F2FC]"
                   : "hover:bg-[#F5F9FD]",
                 index !== newsItems.length - 1
@@ -466,11 +432,10 @@ export default function News() {
 
               const content = (
                 <>
-                  {item.category === "重要通知" && (
+                  {item.category === "重要" && (
                     <span className="absolute inset-y-0 left-0 w-[3px] bg-[#EFB62E]" />
                   )}
 
-                  {/* DATE + CATEGORY */}
                   <div className="flex items-center gap-3 lg:contents">
                     <span className="shrink-0 text-[11px] font-bold tabular-nums text-[#55718D]">
                       {item.date}
@@ -478,14 +443,14 @@ export default function News() {
 
                     <span
                       className={`inline-flex w-fit min-w-[76px] shrink-0 items-center justify-center rounded-[6px] px-2.5 py-1 text-[10px] font-black ${
-                        item.category === "重要通知"
+                        item.category === "重要"
                           ? "bg-[#FFF0BD] text-[#976000]"
-                          : item.category === "入学指南"
+                          : item.category === "入学案内"
                             ? "bg-[#E7F1FC] text-[#075DA2]"
                             : "bg-[#E7F6F2] text-[#087C68]"
                       }`}
                     >
-                      {item.category === "重要通知" && (
+                      {item.category === "重要" && (
                         <span className="mr-1.5 h-[5px] w-[5px] rounded-full bg-[#DFA21E]" />
                       )}
 
@@ -493,7 +458,6 @@ export default function News() {
                     </span>
                   </div>
 
-                  {/* TITLE */}
                   <div className="flex min-w-0 items-start gap-2.5 lg:items-center">
                     {item.isNew && (
                       <span className="mt-0.5 shrink-0 rounded-[4px] bg-[#E93558] px-1.5 py-0.5 text-[9px] font-black text-white lg:mt-0">
@@ -506,7 +470,6 @@ export default function News() {
                     </p>
                   </div>
 
-                  {/* ACTION */}
                   <div
                     className={
                       item.action
@@ -516,12 +479,12 @@ export default function News() {
                   >
                     {item.action === "pdf" ? (
                       <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#BCD3EA] bg-white px-3 py-1.5 text-[10px] font-black text-[#075DA2] transition-colors group-hover:border-[#0C8EBF] group-hover:bg-[#EAF6FD]">
-                        查看PDF
+                        PDFを見る
                         <ArrowUpRightIcon />
                       </span>
                     ) : item.action === "photos" ? (
                       <span className="inline-flex items-center gap-1 text-[10px] font-black text-[#087DB7] transition-colors group-hover:text-[#07366F]">
-                        查看照片
+                        写真を見る
                         <ArrowUpRightIcon />
                       </span>
                     ) : null}
@@ -550,7 +513,7 @@ export default function News() {
             })}
           </div>
 
-          {/* SCROLL GUIDE */}
+          {/* Scroll guide */}
           <div className="flex items-center justify-center gap-2 border-t border-[#DCE7F1] bg-[#F5F8FC] px-4 py-2">
             <svg
               viewBox="0 0 24 24"
@@ -562,18 +525,12 @@ export default function News() {
               className="h-3.5 w-3.5 text-[#7296B7]"
               aria-hidden="true"
             >
-              <rect
-                x="6"
-                y="2"
-                width="12"
-                height="20"
-                rx="6"
-              />
+              <rect x="6" y="2" width="12" height="20" rx="6" />
               <path d="M12 6v4" />
             </svg>
 
             <span className="text-[10px] font-semibold tracking-[0.06em] text-[#55718D]">
-              滚动查看往期通知
+              スクロールして過去のお知らせを見る
             </span>
 
             <svg
